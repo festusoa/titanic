@@ -112,6 +112,28 @@ This gives a better estimate of real performance than checking the model on only
 
 The script reports accuracy for each model and for two probability averages called blends. The final `submission.csv` is currently created from the CatBoost probability results.
 
+The console prints one accuracy line for each fold:
+
+```text
+Fold 1: Cat 0.8223 LGB 0.8166 XGB 0.8137
+Fold 2: Cat 0.8062 LGB 0.8143 XGB 0.8131
+Fold 3: Cat 0.8229 LGB 0.8068 XGB 0.8102
+Fold 4: Cat 0.8216 LGB 0.8170 XGB 0.8130
+Fold 5: Cat 0.8119 LGB 0.7992 XGB 0.8026
+```
+
+It then prints the overall cross-validation accuracy for each model and blend:
+
+```text
+CatBoost CV: 0.8169791786494881
+LightGBM CV: 0.8107672840216266
+XGBoost CV: 0.8105372138502244
+blend CV: 0.8157137927067756
+cat_lgb CV: 0.8157137927067756
+```
+
+For example, `CatBoost CV: 0.8169791786494881` means CatBoost correctly predicted about 81.70% of the training passengers across the cross-validation process. `Cat`, `LGB`, and `XGB` abbreviate CatBoost, LightGBM, and XGBoost. The exact numbers may change if package versions or the script's settings change.
+
 ## Installation
 
 Open PowerShell and change into the project folder:
@@ -142,7 +164,11 @@ With the virtual environment active, run:
 python solve.py
 ```
 
-While it runs, the script prints the accuracy from each cross-validation fold and a final cross-validation accuracy for CatBoost, LightGBM, XGBoost, and the model blends.
+While it runs, the script prints:
+
+- `Fold 1` through `Fold 5`, showing CatBoost, LightGBM, and XGBoost accuracy for each validation fold.
+- `CatBoost CV`, `LightGBM CV`, and `XGBoost CV`, showing each model's overall cross-validation accuracy.
+- `blend CV` and `cat_lgb CV`, showing averaged model prediction accuracy.
 
 At the end, it creates:
 
